@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Lumé Skin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Free shipping on orders over 800 EGP • Use code <strong>LUME10</strong> for 10% off
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">Lumé Skin</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="orders.html">Orders</a>
+                <a href="cart.html" class="cart-icon-link" aria-label="Cart">
+                    🛒 <span id="cartCount" class="cart-badge">0</span>
+                </a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="orders-page">
+        <div class="orders-header">
+            <div>
+                <h1>My Orders</h1>
+                <p>Track your Lumé Skin order status, delivery details, and totals.</p>
+            </div>
+            <div class="orders-filters">
+                <button type="button" class="filter-pill active" data-status="all">All</button>
+                <button type="button" class="filter-pill" data-status="Pending">Pending</button>
+                <button type="button" class="filter-pill" data-status="Shipped">Shipped</button>
+                <button type="button" class="filter-pill" data-status="Delivered">Delivered</button>
+                <button type="button" class="filter-pill" data-status="Cancelled">Cancelled</button>
+            </div>
+        </div>
+
+        <div id="emptyOrders" class="empty-orders" style="display: none;">
+            <h2>No orders found</h2>
+            <p>Once you confirm an order at checkout, it will appear here.</p>
+            <a href="shop.html" class="btn-primary-inline">Start Shopping</a>
+        </div>
+
+        <div id="ordersList" class="orders-list"></div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Lumé Skin. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../cart-count.js"></script>
+    <script src="orders.js"></script>
+
+</body>
+
+</html>

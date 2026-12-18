@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Lumé Skin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">Lumé Skin</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#contact">Contact</a>
+                <a href="cart.html" class="cart-icon-link" aria-label="Cart">
+                    🛒 <span id="cartCount" class="cart-badge">0</span>
+                </a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shop-page">
+        <aside class="filters">
+            <h2>Filters</h2>
+
+            <div class="filter-group">
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+
+            <div class="filter-group">
+                <p>Skin Type</p>
+                <label><input type="checkbox" class="skin-filter" value="All"> All</label>
+                <label><input type="checkbox" class="skin-filter" value="Dry"> Dry</label>
+                <label><input type="checkbox" class="skin-filter" value="Oily"> Oily</label>
+                <label><input type="checkbox" class="skin-filter" value="Combination"> Combination</label>
+                <label><input type="checkbox" class="skin-filter" value="Sensitive"> Sensitive</label>
+            </div>
+
+            <button type="button" id="clearButton" class="clear-btn">Clear Filters</button>
+        </aside>
+
+        <section class="products-section">
+            <div class="shop-topbar">
+                <h1>All Products</h1>
+                <div class="shop-controls">
+                    <span id="productsCount">9 Products</span>
+                    <select id="sortSelect">
+                        <option value="default">Sort by</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="products-grid">
+                <div class="product-card" data-name="Rose Gel Cleanser" data-price="220" data-skin="All Skin Types">
+                    <img src="../images/rose-gel-cleanser.jpg" alt="Rose Gel Cleanser">
+                    <h3>Rose Gel Cleanser</h3>
+                    <p>220 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Hydra Serum" data-price="340" data-skin="Dry & Combination">
+                    <img src="../images/hydra-serum.jpg" alt="Hydra Serum">
+                    <h3>Hydra Serum</h3>
+                    <p>340 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="SPF 50 Fluid" data-price="290" data-skin="All Skin Types">
+                    <img src="../images/spf-50-fluid.jpg" alt="SPF 50 Fluid">
+                    <h3>SPF 50 Fluid</h3>
+                    <p>290 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Moisture Cream" data-price="310" data-skin="Dry & Sensitive">
+                    <img src="../images/moisture-cream.jpg" alt="Moisture Cream">
+                    <h3>Moisture Cream</h3>
+                    <p>310 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Balancing Toner" data-price="250" data-skin="Oily & Combination">
+                    <img src="../images/balancing-toner.jpg" alt="Balancing Toner">
+                    <h3>Balancing Toner</h3>
+                    <p>250 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Acne Care Serum" data-price="360" data-skin="Oily Skin">
+                    <img src="../images/acne-care-serum.jpg" alt="Acne Care Serum">
+                    <h3>Acne Care Serum</h3>
+                    <p>360 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Soothing Cream" data-price="330" data-skin="Sensitive Skin">
+                    <img src="../images/soothing-cream.jpg" alt="Soothing Cream">
+                    <h3>Soothing Cream</h3>
+                    <p>330 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Clay Mask" data-price="275" data-skin="Oily & Combination">
+                    <img src="../images/clay-mask.jpg" alt="Clay Mask">
+                    <h3>Clay Mask</h3>
+                    <p>275 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+                <div class="product-card" data-name="Facial Oil" data-price="390" data-skin="Dry Skin">
+                    <img src="../images/facial-oil.jpg" alt="Facial Oil">
+                    <h3>Facial Oil</h3>
+                    <p>390 EGP</p>
+                    <button class="add-to-cart-btn" type="button">Add to Cart</button>
+                </div>
+            </div>
+
+            <p id="noProducts" style="display: none;">No products match your filter.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Lumé Skin. All Rights Reserved.</p>
+    </footer>
+
+    <script src="shop.js"></script>
+    <script src="../cart-count.js"></script>
+
+</body>
+
+</html>
+

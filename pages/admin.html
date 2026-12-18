@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Lumé Skin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Lumé Skin Operations • Order &amp; Inventory Control
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">Lumé Skin</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="orders.html">Orders</a>
+                <a href="admin.html">Admin</a>
+                <a href="cart.html" class="cart-icon-link" aria-label="Cart">
+                    🛒 <span id="cartCount" class="cart-badge">0</span>
+                </a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-page">
+        <div class="admin-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Update order statuses, monitor revenue, and check catalog stock.</p>
+            </div>
+            <button type="button" id="seedDemoOrderBtn" class="btn-outline">Add Sample Order</button>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Orders</span>
+                <strong id="statOrders">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Active Revenue</span>
+                <strong id="statRevenue">0 EGP</strong>
+            </div>
+            <div class="stat-card">
+                <span>Pending Orders</span>
+                <strong id="statPending">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Catalog SKUs</span>
+                <strong id="statProducts">0</strong>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <div class="section-top">
+                <h2>Orders Management</h2>
+                <select id="adminStatusFilter" aria-label="Filter orders by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrdersBody"></tbody>
+                </table>
+            </div>
+            <p id="adminEmptyMsg" class="empty-msg" style="display: none;">No orders match this filter yet.</p>
+        </section>
+
+        <section class="admin-section">
+            <div class="section-top">
+                <h2>Catalog &amp; Stock Snapshot</h2>
+            </div>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock Badge</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Lumé Skin. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../cart-count.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

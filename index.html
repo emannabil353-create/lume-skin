@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumé Skin | Radiance Redefined</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Free shipping on orders over 800 EGP • Use code <strong>LUME10</strong> for 10% off
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Lumé Skin</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="pages/shop.html">Shop</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="pages/cart.html" class="cart-icon-link" aria-label="Cart">
+                    🛒 <span id="cartCount" class="cart-badge">0</span>
+                </a>
+                <a href="pages/login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">Clean Botanical Skincare</p>
+            <h1>Radiance Redefined</h1>
+            <p>Botanical skincare designed to nourish, balance, and protect your skin every day.</p>
+            <a href="pages/shop.html" class="hero-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <a href="pages/shop.html" class="category-card">
+                <img src="images/rose-gel-cleanser.jpg" alt="Cleansers">
+                <span>Cleansers</span>
+            </a>
+            <a href="pages/shop.html" class="category-card">
+                <img src="images/hydra-serum.jpg" alt="Serums">
+                <span>Serums</span>
+            </a>
+            <a href="pages/shop.html" class="category-card">
+                <img src="images/moisture-cream.jpg" alt="Moisturizers">
+                <span>Moisturizers</span>
+            </a>
+            <a href="pages/shop.html" class="category-card">
+                <img src="images/spf-50-fluid.jpg" alt="Sunscreens">
+                <span>Sunscreens</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2>Best Sellers</h2>
+        <div class="product-grid">
+            <div class="product-card" onclick="viewProduct('Rose Gel Cleanser', 220, 'rose-gel-cleanser.jpg', 'All Skin Types')">
+                <span class="product-badge best">Best Seller</span>
+                <img src="images/rose-gel-cleanser.jpg" alt="Rose Gel Cleanser">
+                <h3>Rose Gel Cleanser</h3>
+                <p>220 EGP</p>
+            </div>
+            <div class="product-card" onclick="viewProduct('Hydra Serum', 340, 'hydra-serum.jpg', 'Dry & Combination')">
+                <span class="product-badge low">Low Stock</span>
+                <img src="images/hydra-serum.jpg" alt="Hydra Serum">
+                <h3>Hydra Serum</h3>
+                <p>340 EGP</p>
+            </div>
+            <div class="product-card" onclick="viewProduct('SPF 50 Fluid', 290, 'spf-50-fluid.jpg', 'All Skin Types')">
+                <span class="product-badge best">Best Seller</span>
+                <img src="images/spf-50-fluid.jpg" alt="SPF 50 Fluid">
+                <h3>SPF 50 Fluid</h3>
+                <p>290 EGP</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Lumé Skin</h2>
+        <p>Lumé Skin focuses on clean, gentle formulations made for everyday routines.</p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>Email: support@lumeskin.com</p>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Lumé Skin. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cart-count.js"></script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,142 @@
+.auth-page {
+    min-height: calc(100vh - 210px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--white);
+    border: 1px solid #e4e9e4;
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 28px rgba(47, 79, 62, 0.06);
+}
+
+.auth-card h1 {
+    color: var(--dark-green);
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.auth-notice {
+    background: var(--light-green);
+    border: 1px solid var(--sage);
+    color: var(--dark-green);
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #cfd8cf;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--dark-green);
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: var(--dark-green);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.auth-submit:hover {
+    background: var(--sage);
+}
+
+.auth-msg {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+.auth-msg.error {
+    color: #b42318;
+}
+
+.auth-switch {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-switch a {
+    color: var(--dark-green);
+    font-weight: 700;
+}
+
+.logout-btn {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid #cbd5cb;
+    background: var(--cream);
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: var(--light-green);
+}.welcome-user {
+    color: var(--dark-green);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-green);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.logout-btn:hover {
+    color: var(--sage);
+}
