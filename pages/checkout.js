@@ -1,170 +1,42 @@
 const CART_KEY = "lumeCart";
 const ORDERS_KEY = "lumeOrders";
-const STOCK_KEY = "lumeProducts";
-const LOW_STOCK_THRESHOLD = 5;
 
-const DEFAULT_STOCK = {
-    "Rose Gel Cleanser": 15,
-    "Hydra Serum": 12,
-    "SPF 50 Fluid": 10,
-    "Moisture Cream": 8,
-    "Balancing Toner": 14,
-    "Acne Care Serum": 6,
-    "Soothing Cream": 9,
-    "Clay Mask": 11,
-    "Facial Oil": 7
-};
-
-const checkoutEmpty = document.getElementById("checkoutEmpty");
-const checkoutGrid = document.getElementById("checkoutGrid");
-const checkoutForm = document.getElementById("checkoutForm");
-const checkoutItems = document.getElementById("checkoutItems");
-const deliveryMethod = document.getElementById("deliveryMethod");
-const paymentMethod = document.getElementById("paymentMethod");
-const promoCodeInput = document.getElementById("promoCode");
-const applyPromoBtn = document.getElementById("applyPromoBtn");
-const promoMessage = document.getElementById("promoMessage");
-const checkoutError = document.getElementById("checkoutError");
-const summarySubtotal = document.getElementById("summarySubtotal");
-const summaryDiscount = document.getElementById("summaryDiscount");
-const summaryDelivery = document.getElementById("summaryDelivery");
-const summaryTotal = document.getElementById("summaryTotal");
-const orderConfirmation = document.getElementById("orderConfirmation");
-const orderNumberText = document.getElementById("orderNumberText");
-const orderStatusText = document.getElementById("orderStatusText");
-const orderStockNotice = document.getElementById("orderStockNotice");
-
-let cart = [];
-let discountRate = 0;
-
-function readJSON(key, fallback) {
+function getCart() {
     try {
-        const parsed = JSON.parse(localStorage.getItem(key));
-        return parsed ?? fallback;
+        const parsed = JSON.parse(localStorage.getItem(CART_KEY));
+        return Array.isArray(parsed) ? parsed : [];
     } catch {
-        return fallback;
+        return [];
     }
 }
 
-function getStockMap() {
-    const saved = readJSON(STOCK_KEY, null);
-    if (saved && typeof saved === "object") {
-        return saved;
+function getOrders() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(ORDERS_KEY));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
     }
-    localStorage.setItem(STOCK_KEY, JSON.stringify(DEFAULT_STOCK));
-    return { ...DEFAULT_STOCK };
 }
 
-function loadCheckout() {
-    const parsedCart = readJSON(CART_KEY, []);
-    cart = Array.isArray(parsedCart) ? parsedCart : [];
-
-    if (cart.length === 0) {
-        checkoutGrid.style.display = "none";
-        checkoutEmpty.style.display = "block";
-        return;
-    }
-
-    checkoutEmpty.style.display = "none";
-    checkoutGrid.style.display = "grid";
-    renderSummary();
-}
-
-function getDeliveryFee() {
-    const selected = deliveryMethod.options[deliveryMethod.selectedIndex];
-    return Number(selected?.dataset.fee) || 0;
+function formatEgp(val) {
+    return (Number(val) || 0).toLocaleString("en-US") + " EGP";
 }
 
 function renderSummary() {
-    checkoutItems.innerHTML = "";
+    const cart = getCart();
+    const itemsEl = document.getElementById("summaryItems");
+    const subtotalEl = document.getElementById("summarySubtotal");
+    const shippingEl = document.getElementById("summaryShipping");
+    const totalEl = document.getElementById("summaryTotal");
 
-    let subtotal = 0;
-    cart.forEach((item) => {
-        const qty = Number(item.quantity) || 1;
-        const price = Number(item.price) || 0;
-        const lineTotal = price * qty;
-        subtotal += lineTotal;
+    if (!itemsEl) return;
 
-        const row = document.createElement("div");
-        row.className = "checkout-item-row";
-        row.innerHTML = `<span>${item.name} × ${qty}</span><strong>${lineTotal.toLocaleString()} EGP</strong>`;
-        checkoutItems.appendChild(row);
-    });
-
-    const discountAmount = Math.round(subtotal * discountRate);
-    const deliveryFee = getDeliveryFee();
-    const total = Math.max(0, subtotal - discountAmount + deliveryFee);
-
-    summarySubtotal.textContent = `${subtotal.toLocaleString()} EGP`;
-    summaryDiscount.textContent = `-${discountAmount.toLocaleString()} EGP`;
-    summaryDelivery.textContent = `${deliveryFee.toLocaleString()} EGP`;
-    summaryTotal.textContent = `${total.toLocaleString()} EGP`;
-}
-
-applyPromoBtn.addEventListener("click", () => {
-    const code = promoCodeInput.value.trim().toUpperCase();
-    if (!code) {
-        discountRate = 0;
-        promoMessage.textContent = "";
-        renderSummary();
-        return;
-    }
-
-    if (code === "LUME10") {
-        discountRate = 0.1;
-        promoMessage.textContent = "10% discount applied.";
-    } else {
-        discountRate = 0;
-        promoMessage.textContent = "This code is not valid.";
-    }
-    renderSummary();
-});
-
-deliveryMethod.addEventListener("change", renderSummary);
-
-function validateAndDeductStock(stockMap) {
-    for (const item of cart) {
-        const qty = Number(item.quantity) || 1;
-        const available = Number(stockMap[item.name] ?? 10);
-        if (available < qty) {
-            return {
-                ok: false,
-                message: `Insufficient stock for "${item.name}" (${available} left).`
-            };
-        }
-    }
-
-    const lowStockItems = [];
-    for (const item of cart) {
-        const qty = Number(item.quantity) || 1;
-        const current = Number(stockMap[item.name] ?? 10);
-        const updated = current - qty;
-        stockMap[item.name] = updated;
-        if (updated <= LOW_STOCK_THRESHOLD) {
-            lowStockItems.push(`${item.name} (${updated} left)`);
-        }
-    }
-
-    return { ok: true, lowStockItems };
-}
-
-checkoutForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    checkoutError.textContent = "";
-
-    const fullName = document.getElementById("fullName").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const address = document.getElementById("address").value.trim();
-
-    if (!fullName || phone.length < 8 || address.length < 8) {
-        checkoutError.textContent = "Please enter your full name, valid phone, and complete delivery address.";
-        return;
-    }
-
-    const stockMap = getStockMap();
-    const stockResult = validateAndDeductStock(stockMap);
-    if (!stockResult.ok) {
-        checkoutError.textContent = stockResult.message;
+    if (cart.length === 0) {
+        itemsEl.innerHTML = `<p style="color:#6b7280;font-size:14px;">Your cart is empty.</p>`;
+        subtotalEl.textContent = "0 EGP";
+        shippingEl.textContent = "0 EGP";
+        totalEl.textContent = "0 EGP";
         return;
     }
 
@@ -172,44 +44,139 @@ checkoutForm.addEventListener("submit", (event) => {
         (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),
         0
     );
-    const discountAmount = Math.round(subtotal * discountRate);
-    const deliveryFee = getDeliveryFee();
-    const total = Math.max(0, subtotal - discountAmount + deliveryFee);
+    const shipping = subtotal >= 800 ? 0 : 50;
+    const total = subtotal + shipping;
 
-    const order = {
-        id: "ORD-" + Date.now().toString().slice(-6),
-        createdAt: new Date().toISOString(),
-        customer: { fullName, phone, address },
-        deliveryMethod: deliveryMethod.value,
-        paymentMethod: paymentMethod.value,
-        paymentStatus: "Pending",
+    itemsEl.innerHTML = cart
+        .map(
+            (item) => `
+            <div class="summary-item">
+                <span>${item.name} × ${item.quantity || 1}</span>
+                <strong>${formatEgp((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong>
+            </div>
+        `
+        )
+        .join("");
+
+    subtotalEl.textContent = formatEgp(subtotal);
+    shippingEl.textContent = shipping === 0 ? "Free" : formatEgp(shipping);
+    totalEl.textContent = formatEgp(total);
+}
+
+const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+const visaFields = document.getElementById("visaFields");
+const cardNameInput = document.getElementById("cardName");
+const cardNumberInput = document.getElementById("cardNumber");
+const cardExpiryInput = document.getElementById("cardExpiry");
+const cardCvvInput = document.getElementById("cardCvv");
+
+function getSelectedPaymentMethod() {
+    return document.querySelector('input[name="paymentMethod"]:checked')?.value || "COD";
+}
+
+function toggleVisaFields() {
+    const isVisa = getSelectedPaymentMethod() === "Visa";
+    if (visaFields) visaFields.style.display = isVisa ? "block" : "none";
+}
+
+paymentRadios.forEach((r) => r.addEventListener("change", toggleVisaFields));
+
+cardNumberInput?.addEventListener("input", (e) => {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
+    e.target.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+});
+
+cardExpiryInput?.addEventListener("input", (e) => {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+});
+
+function validateAndGetPayment() {
+    const method = getSelectedPaymentMethod();
+    if (method !== "Visa") {
+        return { ok: true, payment: { method: "COD", status: "Unpaid (On Delivery)" } };
+    }
+
+    const name = (cardNameInput?.value || "").trim();
+    const digits = (cardNumberInput?.value || "").replace(/\D/g, "");
+    const expiry = (cardExpiryInput?.value || "").trim();
+    const cvv = (cardCvvInput?.value || "").replace(/\D/g, "");
+
+    if (!name) return { ok: false, error: "Please enter the cardholder name." };
+    if (digits.length < 13 || digits.length > 16) return { ok: false, error: "Please enter a valid card number." };
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) return { ok: false, error: "Please enter expiry as MM/YY." };
+    if (cvv.length < 3 || cvv.length > 4) return { ok: false, error: "Please enter a valid CVV." };
+
+    return {
+        ok: true,
+        payment: {
+            method: "Visa",
+            cardLast4: digits.slice(-4),
+            status: "Paid (Demo)"
+        }
+    };
+}
+
+document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById("checkoutMessage");
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        msgEl.textContent = "Your cart is empty. Add products before placing an order.";
+        msgEl.className = "checkout-msg error";
+        return;
+    }
+
+    const paymentCheck = validateAndGetPayment();
+    if (!paymentCheck.ok) {
+        msgEl.textContent = paymentCheck.error;
+        msgEl.className = "checkout-msg error";
+        return;
+    }
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+
+    const subtotal = cart.reduce(
+        (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),
+        0
+    );
+    const shipping = subtotal >= 800 ? 0 : 50;
+    const total = subtotal + shipping;
+
+    const newOrder = {
+        orderId: "LUME-" + Math.floor(1000 + Math.random() * 9000),
+        createdAt: new Date().toLocaleString("en-EG"),
         status: "Pending",
+        customer: { fullName, phone, address },
         items: cart,
-        subtotal,
-        discountAmount,
-        deliveryFee,
+        payment: paymentCheck.payment,
+        summary: { subtotal, shipping, total },
         total
     };
 
-    const existingOrders = readJSON(ORDERS_KEY, []);
-    const orders = Array.isArray(existingOrders) ? existingOrders : [];
-    orders.unshift(order);
-
-    localStorage.setItem(STOCK_KEY, JSON.stringify(stockMap));
+    const orders = getOrders();
+    orders.push(newOrder);
     localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-    localStorage.setItem(CART_KEY, JSON.stringify([]));
+    localStorage.removeItem(CART_KEY);
 
-    if (window.syncCartCount) {
-        window.syncCartCount();
-    }
+    if (window.syncCartCount) window.syncCartCount();
 
-    checkoutGrid.style.display = "none";
-    orderConfirmation.style.display = "block";
-    orderNumberText.textContent = `Order Number: ${order.id} — Total: ${total.toLocaleString()} EGP`;
-    orderStatusText.textContent = `Status: ${order.status} | Payment: ${order.paymentStatus}`;
-    orderStockNotice.textContent = stockResult.lowStockItems.length
-        ? `Low stock alert for admin: ${stockResult.lowStockItems.join(", ")}`
-        : "";
+    msgEl.textContent =
+        paymentCheck.payment.method === "Visa"
+            ? `Order #${newOrder.orderId} confirmed (Paid by Visa •••• ${paymentCheck.payment.cardLast4}).`
+            : `Order #${newOrder.orderId} placed successfully (Cash on Delivery).`;
+    msgEl.className = "checkout-msg success";
+
+    setTimeout(() => {
+        window.location.href = "orders.html";
+    }, 1200);
 });
 
-document.addEventListener("DOMContentLoaded", loadCheckout);
+document.addEventListener("DOMContentLoaded", () => {
+    renderSummary();
+    toggleVisaFields();
+    if (window.syncCartCount) window.syncCartCount();
+});

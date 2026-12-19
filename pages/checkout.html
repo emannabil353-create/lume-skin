@@ -1,138 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout | Lumé Skin</title>
-    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="checkout.css">
 </head>
-
 <body>
-
-    <header class="header">
-        <nav class="navbar">
-            <a href="../index.html" class="logo">Lumé Skin</a>
-            <div class="nav-links">
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="../index.html" class="brand">Lumé Skin</a>
+            <nav class="nav-links">
                 <a href="../index.html">Home</a>
                 <a href="shop.html">Shop</a>
-                <a href="../index.html#about">About</a>
-                <a href="../index.html#contact">Contact</a>
+                <a href="orders.html">Orders</a>
+                <a href="admin.html">Admin</a>
                 <a href="cart.html" class="cart-icon-link" aria-label="Cart">
-                    🛒 <span id="cartCount" class="cart-badge">0</span>
+                    🛒<span id="cartCount" class="cart-badge">0</span>
                 </a>
-                <a href="login.html">Login</a>
-            </div>
-        </nav>
+                <a href="login.html" data-auth-link="true">Login</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="checkout-page">
-        <h1>Checkout</h1>
-        <p class="checkout-subtitle">Complete your delivery details and confirm your order.</p>
+    <main class="container checkout-layout">
+        <section class="checkout-card">
+            <h1>Checkout</h1>
+            <p class="subtitle">Enter your delivery details and choose your payment method.</p>
 
-        <div id="checkoutEmpty" class="checkout-empty" style="display: none;">
-            <h2>Your cart is empty</h2>
-            <p>Add skincare items before proceeding to checkout.</p>
-            <a href="shop.html" class="btn-primary">Go to Shop</a>
-        </div>
-
-        <div id="checkoutGrid" class="checkout-grid">
-            <form id="checkoutForm" class="checkout-form" novalidate>
-                <h2>Delivery & Payment</h2>
-
+            <form id="checkoutForm">
                 <div class="form-group">
                     <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" required placeholder="Enter your full name">
+                    <input type="text" id="fullName" required placeholder="e.g. Eman Nabil">
                 </div>
 
                 <div class="form-group">
                     <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" required placeholder="01XXXXXXXXX">
+                    <input type="tel" id="phone" required placeholder="010xxxxxxxx">
                 </div>
 
                 <div class="form-group">
-                    <label for="address">Delivery Address</label>
-                    <textarea id="address" rows="3" required placeholder="Street, building, apartment, city"></textarea>
+                    <label for="address">Shipping Address</label>
+                    <textarea id="address" rows="3" required placeholder="City, Street, Building / Apartment"></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="deliveryMethod">Delivery Method</label>
-                    <select id="deliveryMethod">
-                        <option value="standard" data-fee="40">Standard Delivery (40 EGP)</option>
-                        <option value="express" data-fee="80">Express Delivery (80 EGP)</option>
-                    </select>
-                </div>
+                <div class="payment-section">
+                    <h3>Payment Method</h3>
 
-                <div class="form-group">
-                    <label for="paymentMethod">Payment Method</label>
-                    <select id="paymentMethod">
-                        <option value="Cash on Delivery">Cash on Delivery (Pending Payment)</option>
-                    </select>
-                </div>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="COD" checked>
+                            <span>Cash on Delivery (COD)</span>
+                        </label>
 
-                <div class="form-group promo-row">
-                    <label for="promoCode">Discount Code (Optional)</label>
-                    <div class="promo-input-wrap">
-                        <input type="text" id="promoCode" placeholder="Try LUME10">
-                        <button type="button" id="applyPromoBtn" class="btn-secondary">Apply</button>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="Visa">
+                            <span>Visa / Mastercard</span>
+                        </label>
                     </div>
-                    <p id="promoMessage" class="helper-message"></p>
+
+                    <div id="visaFields" class="visa-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="cardName">Cardholder Name</label>
+                            <input type="text" id="cardName" placeholder="e.g. Eman Nabil">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+                        </div>
+
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Expiry Date</label>
+                                <input type="text" id="cardExpiry" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardCvv">CVV</label>
+                                <input type="password" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123">
+                            </div>
+                        </div>
+
+                        <p class="payment-note">Demo payment only — full card number and CVV are never stored.</p>
+                    </div>
                 </div>
 
-                <p id="checkoutError" class="error-message" role="alert"></p>
-
-                <button type="submit" id="confirmOrderBtn" class="btn-primary">Confirm Order</button>
+                <p id="checkoutMessage" class="checkout-msg"></p>
+                <button type="submit" class="place-order-btn">Place Order</button>
             </form>
-
-            <aside class="checkout-summary">
-                <h2>Order Summary</h2>
-                <div id="checkoutItems" class="checkout-items"></div>
-
-                <div class="summary-line">
-                    <span>Subtotal</span>
-                    <span id="summarySubtotal">0 EGP</span>
-                </div>
-                <div class="summary-line">
-                    <span>Discount</span>
-                    <span id="summaryDiscount">0 EGP</span>
-                </div>
-                <div class="summary-line">
-                    <span>Delivery Fee</span>
-                    <span id="summaryDelivery">40 EGP</span>
-                </div>
-                <div class="summary-line total-line">
-                    <strong>Total</strong>
-                    <strong id="summaryTotal">0 EGP</strong>
-                </div>
-            </aside>
-        </div>
-
-        <section id="orderConfirmation" class="order-confirmation" style="display: none;">
-            <h2>Order Confirmed</h2>
-            <p id="orderNumberText"></p>
-            <p id="orderStatusText">Status: Pending</p>
-            <p id="orderStockNotice" class="helper-message"></p>
-            <div class="confirmation-actions">
-                <a href="shop.html" class="btn-primary">Continue Shopping</a>
-                <a href="../index.html" class="btn-secondary">Back to Home</a>
-            </div>
         </section>
-    </main>
 
-    <footer class="footer">
-        <p>© 2026 Lumé Skin. All Rights Reserved.</p>
-    </footer>
+        <aside class="summary-card">
+            <h2>Order Summary</h2>
+            <div id="summaryItems" class="summary-items"></div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">0 EGP</strong>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong id="summaryShipping">0 EGP</strong>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <strong id="summaryTotal">0 EGP</strong>
+            </div>
+        </aside>
+    </main>
 
     <script src="../cart-count.js"></script>
     <script src="auth.js"></script>
-    <script>
-        requireAuthForCheckout();
-    </script>
     <script src="checkout.js"></script>
-
-
-
 </body>
-
 </html>
