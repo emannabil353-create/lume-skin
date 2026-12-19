@@ -1,5 +1,6 @@
 const CART_KEY = "lumeCart";
 const ORDERS_KEY = "lumeOrders";
+const EMAIL_RECEIPT_KEY = "lumeLastEmailReceipt";
 
 function getCart() {
     try {
@@ -21,6 +22,15 @@ function getOrders() {
 
 function formatEgp(val) {
     return (Number(val) || 0).toLocaleString("en-US") + " EGP";
+}
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 
 function renderSummary() {
@@ -51,7 +61,7 @@ function renderSummary() {
         .map(
             (item) => `
             <div class="summary-item">
-                <span>${item.name} × ${item.quantity || 1}</span>
+                <span>${escapeHtml(item.name)} × ${item.quantity || 1}</span>
                 <strong>${formatEgp((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong>
             </div>
         `
@@ -120,6 +130,8 @@ function validateAndGetPayment() {
 document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const msgEl = document.getElementById("checkoutMessage");
+    const previewEl = document.getElementById("emailPreviewBox");
+    const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
     const cart = getCart();
 
     if (cart.length === 0) {
@@ -137,6 +149,7 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
 
     const fullName = document.getElementById("fullName").value.trim();
     const phone = document.getElementById("phone").value.trim();
+    const customerEmail = (document.getElementById("customerEmail")?.value || "customer@example.com").trim();
     const address = document.getElementById("address").value.trim();
 
     const subtotal = cart.reduce(
@@ -150,7 +163,7 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
         orderId: "LUME-" + Math.floor(1000 + Math.random() * 9000),
         createdAt: new Date().toLocaleString("en-EG"),
         status: "Pending",
-        customer: { fullName, phone, address },
+        customer: { fullName, phone, email: customerEmail, address },
         items: cart,
         payment: paymentCheck.payment,
         summary: { subtotal, shipping, total },
@@ -162,6 +175,21 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
     localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
     localStorage.removeItem(CART_KEY);
 
+    const paymentLabel =
+        paymentCheck.payment.method === "Visa"
+            ? `Visa (•••• ${paymentCheck.payment.cardLast4})`
+            : "Cash on Delivery (COD)";
+
+    const mockEmailReceipt = {
+        to: customerEmail,
+        subject: `Order Confirmation - #${newOrder.orderId}`,
+        sentAt: new Date().toLocaleString("en-EG"),
+        total: formatEgp(total),
+        payment: paymentLabel,
+        status: "Mock Sent (Demo)"
+    };
+    localStorage.setItem(EMAIL_RECEIPT_KEY, JSON.stringify(mockEmailReceipt));
+
     if (window.syncCartCount) window.syncCartCount();
 
     msgEl.textContent =
@@ -170,9 +198,22 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
             : `Order #${newOrder.orderId} placed successfully (Cash on Delivery).`;
     msgEl.className = "checkout-msg success";
 
+    if (previewEl) {
+        previewEl.style.display = "block";
+        previewEl.innerHTML = `
+            <div><strong>Demo Email Sent</strong></div>
+            <div><strong>To:</strong> ${escapeHtml(mockEmailReceipt.to)}</div>
+            <div><strong>Subject:</strong> ${escapeHtml(mockEmailReceipt.subject)}</div>
+            <div><strong>Payment:</strong> ${escapeHtml(mockEmailReceipt.payment)}</div>
+            <div><strong>Total:</strong> ${escapeHtml(mockEmailReceipt.total)}</div>
+        `;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+
     setTimeout(() => {
         window.location.href = "orders.html";
-    }, 1200);
+    }, 2800);
 });
 
 document.addEventListener("DOMContentLoaded", () => {

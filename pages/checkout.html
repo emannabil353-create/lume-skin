@@ -40,6 +40,11 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="customerEmail">Email Address (for Demo Receipt)</label>
+                    <input type="email" id="customerEmail" required placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
                     <label for="address">Shipping Address</label>
                     <textarea id="address" rows="3" required placeholder="City, Street, Building / Apartment"></textarea>
                 </div>
@@ -87,6 +92,7 @@
                 </div>
 
                 <p id="checkoutMessage" class="checkout-msg"></p>
+                <div id="emailPreviewBox" class="email-preview" style="display: none;"></div>
                 <button type="submit" class="place-order-btn">Place Order</button>
             </form>
         </section>
