@@ -33,6 +33,29 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
+// --- Toast Notification (إشعار الإيميل العلوي) ---
+const emailToast = document.getElementById("emailToast");
+const customerEmailInput = document.getElementById("customerEmail");
+let toastTimer;
+
+function showEmailToast(message) {
+    if (!emailToast) return;
+    emailToast.textContent = message;
+    emailToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        emailToast.classList.remove("show");
+    }, 3500);
+}
+
+customerEmailInput?.addEventListener("blur", () => {
+    const email = customerEmailInput.value.trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showEmailToast(`Confirmation email will be sent to ${email}`);
+    }
+});
+
+// --- Order Summary ---
 function renderSummary() {
     const cart = getCart();
     const itemsEl = document.getElementById("summaryItems");
@@ -73,6 +96,7 @@ function renderSummary() {
     totalEl.textContent = formatEgp(total);
 }
 
+// --- Payment Logic (COD / Visa Mock) ---
 const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
 const visaFields = document.getElementById("visaFields");
 const cardNameInput = document.getElementById("cardName");
@@ -127,6 +151,7 @@ function validateAndGetPayment() {
     };
 }
 
+// --- Submit Checkout Form ---
 document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const msgEl = document.getElementById("checkoutMessage");
@@ -149,7 +174,7 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
 
     const fullName = document.getElementById("fullName").value.trim();
     const phone = document.getElementById("phone").value.trim();
-    const customerEmail = (document.getElementById("customerEmail")?.value || "customer@example.com").trim();
+    const customerEmail = (customerEmailInput?.value || "customer@example.com").trim();
     const address = document.getElementById("address").value.trim();
 
     const subtotal = cart.reduce(
@@ -191,6 +216,8 @@ document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
     localStorage.setItem(EMAIL_RECEIPT_KEY, JSON.stringify(mockEmailReceipt));
 
     if (window.syncCartCount) window.syncCartCount();
+
+    showEmailToast(`Email sent to ${customerEmail} (Order #${newOrder.orderId})`);
 
     msgEl.textContent =
         paymentCheck.payment.method === "Visa"

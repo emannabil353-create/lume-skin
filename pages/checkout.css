@@ -259,4 +259,27 @@ body {
     .checkout-layout {
         grid-template-columns: 1fr;
     }
+}.email-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translate(-50%, -120px);
+    background: var(--dark-green);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    max-width: 90%;
+    text-align: center;
+}
+
+.email-toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
 }
